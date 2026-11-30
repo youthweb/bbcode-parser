@@ -270,12 +270,13 @@ class Html
     /**
      * Use htmlspecialchars() on a text
      */
-    public static function escapeSpecialChars(string $text, bool $double_encode = false): string
+    public static function escapeSpecialChars(string $text): string
     {
         $flags = ENT_COMPAT | ENT_HTML401;
         $encoding = ini_get('default_charset');
 
-        return htmlspecialchars($text, $flags, $encoding, $double_encode);
+        // An entity that is already there is not encoded again
+        return htmlspecialchars($text, $flags, $encoding, false);
     }
 
     /**
