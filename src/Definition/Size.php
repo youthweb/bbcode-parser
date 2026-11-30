@@ -37,6 +37,7 @@ use Youthweb\BBCodeParser\HtmlTextNode;
  */
 class Size extends CodeDefinition
 {
+    /** @var Config */
     public $config;
 
     public function __construct(Config $config)

@@ -42,6 +42,7 @@ use Youthweb\BBCodeParser\Filter\FilterException;
  */
 class V extends CodeDefinition
 {
+    /** @var Config */
     public $config;
 
     public function __construct(Config $config)
@@ -60,7 +61,7 @@ class V extends CodeDefinition
     {
         // Try to execute the video filter
         try {
-            $filter = $this->config->get('filter.video', null);
+            $filter = $this->config->get('filter.video');
 
             if ($filter instanceof FilterInterface) {
                 $filter->setConfig($this->config);

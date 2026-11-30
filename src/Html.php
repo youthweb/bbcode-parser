@@ -33,8 +33,8 @@ class Html
     /**
      * Generates a html un-ordered list tag
      *
-     * @param array $list list items, may be nested
-     * @param array|string|false $attr outer list attributes
+     * @param array<mixed> $list list items, may be nested
+     * @param array<mixed>|string|false $attr outer list attributes
      *
      * @return string
      */
@@ -46,8 +46,8 @@ class Html
     /**
      * Generates a html ordered list tag
      *
-     * @param array $list list items, may be nested
-     * @param array|string|false $attr outer list attributes
+     * @param array<mixed> $list list items, may be nested
+     * @param array<mixed>|string|false $attr outer list attributes
      *
      * @return string
      */
@@ -84,7 +84,7 @@ class Html
      * @param string $email the email address
      * @param string|null $text the text value
      * @param string|null $subject the subject
-     * @param array $attr attributes for the tag
+     * @param array<mixed> $attr attributes for the tag
      *
      * @return string the javascript code containg email
      */
@@ -211,7 +211,7 @@ class Html
      *
      * @param string $href the url
      * @param string|null $text the text value
-     * @param array $attr the attributes array
+     * @param array<mixed> $attr the attributes array
      *
      * @return string the html link
      */
@@ -238,7 +238,7 @@ class Html
      * Sets the alt atribute to filename of it is not supplied.
      *
      * @param string $src the source
-     * @param array $attr the attributes array
+     * @param array<mixed> $attr the attributes array
      *
      * @return string the image tag
      */
@@ -258,7 +258,7 @@ class Html
      * Creates a html span tag
      *
      * @param string $content the content
-     * @param array $attr the attributes array
+     * @param array<mixed> $attr the attributes array
      *
      * @return string the span tag
      */
@@ -282,8 +282,8 @@ class Html
      * Generates the html for the list methods
      *
      * @param string $type list type (ol or ul)
-     * @param array $list list items, may be nested
-     * @param array|string|false $attr tag attributes
+     * @param array<mixed> $list list items, may be nested
+     * @param array<mixed>|string|false $attr tag attributes
      * @param string $indent indentation
      *
      * @return string
@@ -306,7 +306,7 @@ class Html
      * Create a XHTML tag
      *
      * @param string $tag The tag name
-     * @param array|string|false $attr The tag attributes
+     * @param array<mixed>|string|false $attr The tag attributes
      * @param string|bool $content The content to place in the tag, or false for no closing tag
      *
      * @return string
@@ -342,7 +342,7 @@ class Html
     /**
      * Takes an array of attributes and turns it into a string for an html tag
      *
-     * @param array $attr
+     * @param array<mixed> $attr
      *
      * @return string
      */

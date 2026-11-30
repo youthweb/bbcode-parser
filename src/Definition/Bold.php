@@ -46,6 +46,7 @@ class Bold extends CodeDefinition
         $this->setReplacementText('<b>{param}</b>');
     }
 
+    /** @return string */
     protected function getContent(ElementNode $el)
     {
         if ($this->parseContent()) {

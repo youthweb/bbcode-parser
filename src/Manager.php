@@ -63,7 +63,9 @@ class Manager
      * parst einen Text mit BBCode-Regeln
      *
      * @param string $text   Der Text, der geparst werden soll
-     * @param array  $config config array
+     * @param array<mixed> $config config array
+     *
+     * @return string
      */
     public function parse($text, array $config = [])
     {
@@ -133,7 +135,7 @@ class Manager
     /**
      * Holt die DefinitionSets
      *
-     * @return array Die Sets als \JBBCode\CodeDefinitionSet Objekte
+     * @return array<\JBBCode\CodeDefinitionSet> Die Sets
      */
     protected function getDefinitionSets()
     {

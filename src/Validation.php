@@ -38,7 +38,7 @@ class Validation implements ValidationInterface
      */
     protected static $_valid_img_url_counter = 0;
 
-    /** CacheItemPoolInterface $cache CacheItemPool */
+    /** @var CacheItemPoolInterface CacheItemPool */
     protected $cache;
 
     /**

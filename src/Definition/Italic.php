@@ -46,6 +46,7 @@ class Italic extends CodeDefinition
         $this->setReplacementText('<i>{param}</i>');
     }
 
+    /** @return string */
     protected function getContent(ElementNode $el)
     {
         if ($this->parseContent()) {

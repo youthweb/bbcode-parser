@@ -53,6 +53,7 @@ class VisitorUrl implements VisitorInterface
         return $this;
     }
 
+    /** @return void */
     public function visitDocumentElement(DocumentElement $document_element)
     {
         foreach ($document_element->getChildren() as $child) {
@@ -60,6 +61,7 @@ class VisitorUrl implements VisitorInterface
         }
     }
 
+    /** @return void */
     public function visitTextNode(TextNode $text_node)
     {
         $linked = false;
@@ -83,6 +85,7 @@ class VisitorUrl implements VisitorInterface
         }
     }
 
+    /** @return void */
     public function visitElementNode(ElementNode $element_node)
     {
         // Nur nach Urls suchen, wenn nicht in URL-Tag und der Content geparst werden soll
