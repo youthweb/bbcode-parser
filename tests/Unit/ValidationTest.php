@@ -74,7 +74,7 @@ final class ValidationTest extends \PHPUnit\Framework\TestCase
 
         $validation = new Validation($this->getConfigMock());
 
-        $this->assertTrue($validation->isValidImageUrl('http://example.org/image.jpg', true));
+        $this->assertTrue($validation->isValidImageUrl('http://example.org/image.jpg'));
     }
 
     #[Test]
@@ -89,8 +89,8 @@ final class ValidationTest extends \PHPUnit\Framework\TestCase
 
         $validation = new Validation($this->getConfigMock());
 
-        $this->assertTrue($validation->isValidImageUrl('http://example.org/image.jpg', true));
-        $this->assertFalse($validation->isValidImageUrl('http://example.org/image2.jpg', true));
+        $this->assertTrue($validation->isValidImageUrl('http://example.org/image.jpg'));
+        $this->assertFalse($validation->isValidImageUrl('http://example.org/image2.jpg'));
     }
 
     #[Test]
@@ -105,24 +105,18 @@ final class ValidationTest extends \PHPUnit\Framework\TestCase
 
         $validation = new Validation($this->getConfigMock());
 
-        $this->assertTrue($validation->isValidImageUrl('http://example.org/image.jpg', true));
-        $this->assertTrue($validation->isValidImageUrl('http://example.org/image.jpg', true));
+        $this->assertTrue($validation->isValidImageUrl('http://example.org/image.jpg'));
+        $this->assertTrue($validation->isValidImageUrl('http://example.org/image.jpg'));
     }
 
     #[Test]
-    public function testValidImageUrlForceless(): void
+    public function testValidImageUrlWithInvalidUrl(): void
     {
+        ValidationMock::resetImageCounter();
+
         $validation = new Validation($this->getConfigMock());
 
-        $this->assertTrue($validation->isValidImageUrl('http://example.org/image.jpg', false));
-    }
-
-    #[Test]
-    public function testValidImageUrlForcelessWithInvalidUrl(): void
-    {
-        $validation = new Validation($this->getConfigMock());
-
-        $this->assertFalse($validation->isValidImageUrl('foobar', false));
+        $this->assertFalse($validation->isValidImageUrl('foobar'));
     }
 
     /**
