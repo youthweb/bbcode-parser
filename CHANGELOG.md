@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 ## [Unreleased](https://github.com/youthweb/bbcode-parser/compare/1.10.0...master)
 
+### Changed
+
+- The PHPDoc declares the missing array value, property and return types; static analysis of a project may now report, for example, an implementation of `Visitor\VisitorCollectionInterface::addVisitor()` that returns a value, see [#109](https://github.com/youthweb/bbcode-parser/issues/109)
+
 ## [1.10.0](https://github.com/youthweb/bbcode-parser/compare/1.9.0...1.10.0) - 2026-11-26
 
 ### Changed
