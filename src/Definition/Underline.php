@@ -46,6 +46,7 @@ class Underline extends CodeDefinition
         $this->setReplacementText('<u>{param}</u>');
     }
 
+    /** @return string */
     protected function getContent(ElementNode $el)
     {
         if ($this->parseContent()) {

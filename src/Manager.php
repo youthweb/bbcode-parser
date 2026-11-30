@@ -64,6 +64,8 @@ class Manager
      *
      * @param string $text   Der Text, der geparst werden soll
      * @param array<mixed> $config config array
+     *
+     * @return string
      */
     public function parse($text, array $config = [])
     {

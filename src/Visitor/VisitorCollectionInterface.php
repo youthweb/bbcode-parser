@@ -31,6 +31,8 @@ interface VisitorCollectionInterface
 {
     /**
      * Add a visitor
+     *
+     * @return void
      */
     public function addVisitor(VisitorInterface $visitor);
 

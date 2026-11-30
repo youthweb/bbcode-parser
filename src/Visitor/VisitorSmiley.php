@@ -46,6 +46,7 @@ class VisitorSmiley implements VisitorInterface
         return $this;
     }
 
+    /** @return void */
     public function visitDocumentElement(DocumentElement $document_element)
     {
         foreach ($document_element->getChildren() as $child) {
@@ -53,6 +54,7 @@ class VisitorSmiley implements VisitorInterface
         }
     }
 
+    /** @return void */
     public function visitTextNode(TextNode $text_node)
     {
         $smiley_rules = $this->getSmileyRules();
@@ -60,6 +62,7 @@ class VisitorSmiley implements VisitorInterface
         $text_node->setValue(str_replace($smiley_rules[0], $smiley_rules[1], $text_node->getValue()));
     }
 
+    /** @return void */
     public function visitElementNode(ElementNode $element_node)
     {
         if ($element_node->getCodeDefinition()->parseContent()) {

@@ -34,6 +34,8 @@ final class VisitorCollection implements VisitorCollectionInterface
 
     /**
      * Add a visitor
+     *
+     * @return void
      */
     public function addVisitor(VisitorInterface $visitor)
     {
