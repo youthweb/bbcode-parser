@@ -42,6 +42,7 @@ use Youthweb\BBCodeParser\Filter\FilterException;
  */
 class V extends CodeDefinition
 {
+    /** @var Config */
     public $config;
 
     public function __construct(Config $config)

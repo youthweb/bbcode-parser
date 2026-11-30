@@ -37,6 +37,7 @@ use Youthweb\BBCodeParser\Validation;
  */
 class Url extends CodeDefinition
 {
+    /** @var Config */
     public $config;
 
     public function __construct(Config $config)
