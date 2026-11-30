@@ -41,7 +41,7 @@ class Config
     ];
 
     /**
-     * @var array The config data
+     * @var array<mixed> The config data
      */
     protected $data = [];
 
@@ -52,7 +52,7 @@ class Config
 
 
     /**
-     * @var array default config
+     * @var array<string, mixed> default config
      */
     protected $default_config = [
         /*
@@ -251,7 +251,7 @@ class Config
      *
      * Undocumented function long description
      *
-     * @param array $config The config
+     * @param array<mixed> $config The config
      *
      * @return self
      */

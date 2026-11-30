@@ -72,7 +72,7 @@ class VisitorSmiley implements VisitorInterface
     /**
      * Holt die Regeln für die Smilies
      *
-     * @return array
+     * @return array{list<string>, list<string>}
      */
     private function getSmileyRules()
     {

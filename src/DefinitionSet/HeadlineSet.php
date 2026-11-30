@@ -32,7 +32,7 @@ use JBBCode\CodeDefinitionBuilder;
  */
 class HeadlineSet implements CodeDefinitionSet
 {
-    /** @var array Die Definitionen */
+    /** @var array<\JBBCode\CodeDefinition> Die Definitionen */
     protected $definitions = [];
 
     /**
@@ -63,7 +63,7 @@ class HeadlineSet implements CodeDefinitionSet
     /**
      * Gibt die Definitionen zurück
      *
-     * @return array Die Definitionen
+     * @return array<\JBBCode\CodeDefinition> Die Definitionen
      */
     public function getCodeDefinitions()
     {

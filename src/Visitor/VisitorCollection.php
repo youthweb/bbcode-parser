@@ -29,6 +29,7 @@ namespace Youthweb\BBCodeParser\Visitor;
  */
 final class VisitorCollection implements VisitorCollectionInterface
 {
+    /** @var array<VisitorInterface> */
     private array $visitors = [];
 
     /**
