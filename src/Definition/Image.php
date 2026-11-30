@@ -61,7 +61,7 @@ class Image extends CodeDefinition
     {
         // Try to execute the image filter
         try {
-            $filter = $this->config->get('filter.image', null);
+            $filter = $this->config->get('filter.image');
 
             if ($filter instanceof FilterInterface) {
                 $filter->setConfig($this->config);
