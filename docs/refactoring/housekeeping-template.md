@@ -22,4 +22,6 @@ below. Ideas for a refactoring are left on it as comments. A new task goes above
   limit to the peak and update the comment beside it; only the config changes, never the code. After the
   dependency update run `make phpmd` and look for rules a new version added to the rule sets in use: set
   a new metric rule to today's peak with the comment, fix or suppress any other new finding.
+- After a release, remove each break the Roave BC check ignores (in its configuration file, where there
+  is one) that the release has made obsolete; the check then compares against the new tag.
 - Create the next Housekeeping ticket from this file, due one week from today.
