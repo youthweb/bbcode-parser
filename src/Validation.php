@@ -79,11 +79,10 @@ class Validation implements ValidationInterface
      * Validierung einer URL zu einem Bild
      *
      * @param mixed $val
-     * @param mixed $force_check
      */
     // fopen() warns for an url that cannot be read; its result is checked instead.
     #[SuppressWarnings(ErrorControlOperator::class)]
-    public function isValidImageUrl($val, $force_check = true)
+    public function isValidImageUrl($val)
     {
         $cache_identifier = 'img_urls.' . md5($val);
 
@@ -94,7 +93,7 @@ class Validation implements ValidationInterface
             $is_valid = false;
 
             // Keine Prüfung und Cachespeicherung, wenn mehr als 1 Bilder genau geprüft wurden
-            if ($force_check && static::$_valid_img_url_counter >= 1) {
+            if (static::$_valid_img_url_counter >= 1) {
                 return $is_valid;
             }
 
@@ -104,7 +103,7 @@ class Validation implements ValidationInterface
             }
 
             // FIXME: Bilderüberprüfung kann bei vielen Bildern zu langen Ladezeiten führen. Kennt jemand eine bessere Idee?
-            if ($is_valid && $force_check) {
+            if ($is_valid) {
                 // via http://stackoverflow.com/questions/676949/best-way-to-determine-if-a-url-is-an-image-in-php, thanks!
                 $is_valid = false;
                 $params = ['http' => ['method' => 'HEAD', 'timeout' => 5.0]];

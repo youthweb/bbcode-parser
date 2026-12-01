@@ -10,6 +10,8 @@ use League\CommonMark\Node\Node;
 use League\CommonMark\Renderer\ChildNodeRendererInterface;
 use League\CommonMark\Renderer\NodeRendererInterface;
 use League\CommonMark\Util\RegexHelper;
+use PHPMD\Attribute\SuppressWarnings;
+use PHPMD\Rule\CleanCode\BooleanArgumentFlag;
 use Youthweb\BBCodeParser\Config;
 use Youthweb\BBCodeParser\Html;
 
@@ -60,6 +62,8 @@ final readonly class LinkRenderer implements NodeRendererInterface
      * @param bool   $textOnly    whether the content has nothing but text
      * @param bool   $scanned     whether the url scanner found the url, then it is not validated again
      */
+    // $scanned only skips the validation of a url the scanner found; two methods would repeat the other url checks.
+    #[SuppressWarnings(BooleanArgumentFlag::class)]
     public function renderLink(string $option, string $contentHtml, string $plain, bool $textOnly, bool $scanned = false): string
     {
         $option = trim($option);

@@ -10,6 +10,8 @@ use League\CommonMark\Node\Block\AbstractBlock;
 use League\CommonMark\Node\Block\Document;
 use League\CommonMark\Node\Block\Paragraph;
 use League\CommonMark\Node\Node;
+use PHPMD\Attribute\SuppressWarnings;
+use PHPMD\Rule\CleanCode\BooleanArgumentFlag;
 use Youthweb\BBCodeParser\Extension\Node\BBHeading;
 use Youthweb\BBCodeParser\Extension\Node\BBList;
 use Youthweb\BBCodeParser\Extension\Node\BBListItem;
@@ -218,6 +220,8 @@ final class BlockTreeBuilder
         return $depth >= self::MAX_DEPTH;
     }
 
+    // $implicit is a value that is stored with the open tag, the method does not branch on it.
+    #[SuppressWarnings(BooleanArgumentFlag::class)]
     private function push(string $name, Node $node, bool $implicit = false): void
     {
         $this->flush();

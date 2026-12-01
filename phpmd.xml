@@ -9,8 +9,6 @@
     </description>
 
     <rule ref="rulesets/cleancode.xml">
-        <!-- Not yet: 9 findings. -->
-        <exclude name="BooleanArgumentFlag"/>
         <!-- Not yet: 25 findings. -->
         <exclude name="ElseExpression"/>
         <!-- Not yet: 48 findings. -->

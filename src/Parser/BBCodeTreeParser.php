@@ -12,6 +12,8 @@ use League\CommonMark\Node\Block\Document;
 use League\CommonMark\Node\Inline\Newline;
 use League\CommonMark\Node\Inline\Text;
 use League\CommonMark\Node\Node;
+use PHPMD\Attribute\SuppressWarnings;
+use PHPMD\Rule\CleanCode\BooleanArgumentFlag;
 use Youthweb\BBCodeParser\Extension\TextReplacementListener;
 use Youthweb\BBCodeParser\Extension\Node\Color;
 use Youthweb\BBCodeParser\Extension\Node\Email;
@@ -64,6 +66,8 @@ final readonly class BBCodeTreeParser
     /**
      * @param bool $parseHeadlines whether `[h1]` to `[h6]` are tags, like the config `parse_headlines`
      */
+    // The argument is a setting of the parser that is stored, it does not select what the constructor does.
+    #[SuppressWarnings(BooleanArgumentFlag::class)]
     public function __construct(private bool $parseHeadlines = false) {}
 
     public function parse(string $input): Document

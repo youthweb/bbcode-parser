@@ -38,7 +38,7 @@ class Html
      *
      * @return string
      */
-    public static function ul(array $list = [], $attr = false)
+    public static function ul(array $list = [], $attr = [])
     {
         return static::build_list('ul', $list, $attr);
     }
@@ -51,7 +51,7 @@ class Html
      *
      * @return string
      */
-    public static function ol(array $list = [], $attr = false)
+    public static function ol(array $list = [], $attr = [])
     {
         return static::build_list('ol', $list, $attr);
     }
@@ -270,12 +270,13 @@ class Html
     /**
      * Use htmlspecialchars() on a text
      */
-    public static function escapeSpecialChars(string $text, bool $double_encode = false): string
+    public static function escapeSpecialChars(string $text): string
     {
         $flags = ENT_COMPAT | ENT_HTML401;
         $encoding = ini_get('default_charset');
 
-        return htmlspecialchars($text, $flags, $encoding, $double_encode);
+        // An entity that is already there is not encoded again
+        return htmlspecialchars($text, $flags, $encoding, false);
     }
 
     /**
@@ -288,7 +289,7 @@ class Html
      *
      * @return string
      */
-    protected static function build_list($type = 'ul', array $list = [], $attr = false, $indent = '')
+    protected static function build_list($type = 'ul', array $list = [], $attr = [], $indent = '')
     {
         $out = '';
         foreach ($list as $val) {
@@ -307,11 +308,11 @@ class Html
      *
      * @param string $tag The tag name
      * @param array<mixed>|string|false $attr The tag attributes
-     * @param string|bool $content The content to place in the tag, or false for no closing tag
+     * @param string|bool $content The content to place in the tag, a void element has none
      *
      * @return string
      */
-    protected static function html_tag($tag, $attr = [], $content = false)
+    protected static function html_tag($tag, $attr = [], $content = '')
     {
         // list of void elements (tags that can not have content)
         static $void_elements = [
