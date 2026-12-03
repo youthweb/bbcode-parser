@@ -70,7 +70,8 @@ class Q extends CodeDefinition
             $len = strlen($search);
             $pos = strrpos($content, $search);
 
-            $content = substr_replace($content, $replace, $pos, $len);
+            // Without a closing tag strrpos() gives false, which substr_replace() reads as the start
+            $content = substr_replace($content, $replace, (int) $pos, $len);
         }
 
         return '<blockquote title="Zitat">' . $content . '</blockquote>';
