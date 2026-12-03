@@ -124,7 +124,10 @@ class Validation implements ValidationInterface
                     fclose($fp);
 
                     if (is_array($wrapper_data) || $wrapper_data instanceof \ArrayAccess) {
-                        foreach ($wrapper_data as $hh) {
+                        // The object of a stream wrapper that is not Traversable is walked through its public properties
+                        $headers = is_iterable($wrapper_data) ? $wrapper_data : get_object_vars($wrapper_data);
+
+                        foreach ($headers as $hh) {
                             if (str_starts_with($hh, 'Content-Type: image')) { // strlen("Content-Type: image") == 19
                                 $is_valid = true;
 
