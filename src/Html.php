@@ -157,7 +157,7 @@ class Html
      */
     protected static function escapeJsString($value)
     {
-        $flags = JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE;
+        $flags = JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR;
 
         $json = json_encode((string) $value, $flags);
 
@@ -193,7 +193,8 @@ class Html
             $delimiter = '://youthweb.net';
 
             if (stripos($url, $delimiter) !== false) {
-                $protocol = strtolower(strstr($url, $delimiter, true));
+                // strstr() is case-sensitive: an upper case delimiter gives false, read as an empty protocol
+                $protocol = strtolower((string) strstr($url, $delimiter, true));
 
                 if ($protocol !== 'https' && $protocol !== 'http') {
                     $attr['target'] = $target;
@@ -273,10 +274,9 @@ class Html
     public static function escapeSpecialChars(string $text): string
     {
         $flags = ENT_COMPAT | ENT_HTML401;
-        $encoding = ini_get('default_charset');
 
-        // An entity that is already there is not encoded again
-        return htmlspecialchars($text, $flags, $encoding, false);
+        // The encoding null is the ini setting default_charset; an entity that is already there is not encoded again
+        return htmlspecialchars($text, $flags, null, false);
     }
 
     /**
